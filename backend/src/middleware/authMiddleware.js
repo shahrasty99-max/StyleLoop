@@ -1,6 +1,6 @@
 import { COOKIE_NAME, verifyToken } from "../utils/token.js";
 import { AppError } from "../utils/AppError.js";
-import { findById } from "../models/userModel.js";
+import { findById } from "../models/use.js";
 
 export function protect(req, res, next) {
   const token = req.cookies?.[COOKIE_NAME];
