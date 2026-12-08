@@ -1,7 +1,7 @@
 import express from 'express';
 import {
   getCategories, getAllClothes, getClothById, createCloth, updateCloth, deleteCloth,
-} from '../controllers/studentController.js';
+} from '../controllers/clothesController.js';
 import { protect, restrictTo } from '../controllers/authController.js';
 
 const router = express.Router();

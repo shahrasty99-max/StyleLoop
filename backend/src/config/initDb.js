@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs';
 import { pathToFileURL } from 'url';
 import pg from 'pg';
 import { pool, query, dbConfig } from './db.js';
-import { categories, clothes } from '../data/studentData.js';
+import { categories, clothes } from '../data/clothesData.js';
 
 const { Client } = pg;
 
