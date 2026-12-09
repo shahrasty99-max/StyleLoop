@@ -1,6 +1,6 @@
 node_modules/
 .env
-.postman/
+
+# Ignore Postman
 postman/
-package.json
-package-lock.json
+.postman/

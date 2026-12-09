@@ -1,0 +1,27 @@
+{
+  "name": "styleloop-backend",
+  "version": "1.0.0",
+  "description": "StyleLoop - Rent and Thrift marketplace (Sprint 1 backend: auth + clothes catalog)",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "db:init": "node src/config/initDb.js",
+    "users:show": "node src/scripts/showUsers.js",
+    "users:reset": "node src/scripts/resetUsers.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.23.1",
+    "vite": "^8.4.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
