@@ -5,25 +5,30 @@ import PasswordInput from "../components/ui/PasswordInput";
 import Button from "../components/ui/Button";
 import Alert from "../components/ui/Alert";
 import { validateLogin } from "../utils/Validators";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
+  const { login } = useAuth();
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     setServerError("");
     const newErrors = validateLogin(form);
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
-      // TODO: send form.email and form.password to the backend here.
-      console.log("Login form is valid", form);
+      try {
+        await login(form);
+      } catch (error) {
+        setServerError(error.message);
+      }
     }
   }
 

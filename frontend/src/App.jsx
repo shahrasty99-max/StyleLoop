@@ -6,10 +6,17 @@ import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Terms from "./pages/Terms";
+import Dashboard from "./pages/Dashboard";
 // Routing with Routes and Route from "react-router-dom".
 // Layout is the parent route, so the Navbar and Footer show on every page.
-
+import { useEffect } from "react";
+import {api} from "./api/client";
+import GuestRoute from "./routes/GuestRoute";
+import ProtectedRoute from "./routes/ProtectedRoute";
 export default function App() {
+  useEffect(() => {
+    api("/health").then(console.log).catch(console.error);
+  }, []);
   return (
     <Routes>
       <Route element={<Layout />}>
@@ -17,6 +24,7 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/terms" element={<Terms />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
