@@ -3,7 +3,6 @@ import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import express from 'express';
 import cors from 'cors';
-
 import { pool } from './src/config/db.js';
 import { initDb } from './src/config/initDb.js';
 import logger from './src/middleware/logger.js';
@@ -25,6 +24,7 @@ app.use(logger);
 app.get('/', (req, res) => {
   res.json({ success: true, message: 'StyleLoop API is running', sprint: 1 });
 });
+app.use(cors({ origin: process.env.CLIENT_URL,credentials: true }));
 
 app.get('/api/health', async (req, res) => {
   const { rows } = await pool.query('SELECT NOW() AS server_time');

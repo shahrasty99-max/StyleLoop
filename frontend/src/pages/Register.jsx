@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Input from "../components/ui/Input";
 import PasswordInput from "../components/ui/PasswordInput";
 import Button from "../components/ui/Button";
 import Alert from "../components/ui/Alert";
 import { validateRegister } from "../utils/Validators";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Register() {
   const [form, setForm] = useState({
@@ -16,20 +17,27 @@ export default function Register() {
   });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
+  const { register } = useAuth();
+  const navigate = useNavigate();
 
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
     setForm({ ...form, [name]: type === "checkbox" ? checked : value });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     setServerError("");
     const newErrors = validateRegister(form);
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
-      console.log("Register form is valid", form);
+      try {
+        await register(form);
+        navigate("/login");
+      } catch (error) {
+        setServerError(error.message);
+      }
     }
   }
 
