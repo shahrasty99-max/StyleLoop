@@ -4,3 +4,6 @@ node_modules/
 # Ignore Postman
 postman/
 .postman/
+
+/package.json
+/package-lock.json
