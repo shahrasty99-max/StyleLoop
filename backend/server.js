@@ -10,6 +10,7 @@ import notFound from './src/middleware/notFound.js';
 import errorHandler from './src/middleware/errorHandler.js';
 import authRoutes from './src/routes/authRoutes.js';
 import clothesRoutes from './src/routes/clothesRoutes.js';
+import { seedAdmin } from "./utils/seedAdmin.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(__dirname, '.env') });
@@ -40,6 +41,7 @@ app.use(errorHandler);
 const start = async () => {
   try {
     await initDb();
+    await seedAdmin();
     app.listen(PORT, () => console.log(`StyleLoop server running on http://localhost:${PORT}`));
   } catch (err) {
     if (err.code === '28P01') console.error('[db] Wrong password - check DB_PASSWORD in .env');
