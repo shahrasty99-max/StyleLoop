@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import * as User from '../models/user.js';
+import * as User from '../models/userModel.js';
 import AppError from '../utils/AppError.js';
 import { generateToken, verifyToken } from '../utils/token.js';
 import { validateRegister, validateLogin, validateProfile } from '../utils/validator.js';

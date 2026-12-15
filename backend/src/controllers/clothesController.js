@@ -1,4 +1,4 @@
-import { AppError } from "../utils/AppError.js";
+import AppError from "../utils/AppError.js";
 import { validateCloth } from "../utils/validator.js";
 import * as Cloth from "../models/clothesModel.js";
 

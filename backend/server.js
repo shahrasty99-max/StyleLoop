@@ -10,8 +10,7 @@ import notFound from './src/middleware/notFound.js';
 import errorHandler from './src/middleware/errorHandler.js';
 import authRoutes from './src/routes/authRoutes.js';
 import clothesRoutes from './src/routes/clothesRoutes.js';
-import { seedAdmin } from "./utils/seedAdmin.js";
-
+import { seedAdmin } from "./src/config/seedAdmin.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(__dirname, '.env') });
 
