@@ -41,3 +41,15 @@ const getAllUsers = async () => {
 };
 
 export { createUser, findByEmail, findById, updateProfile, getAllUsers };
+
+export async function upsertAdmin(name, email, passwordHash) {
+  const { rows } = await query(
+    `INSERT INTO users (name, email, password, role)
+     VALUES ($1, $2, $3, 'admin')
+     ON CONFLICT (email)
+     DO UPDATE SET name = $1, password = $3, role = 'admin'
+     RETURNING user_id, name, email, role`,
+    [name, email, passwordHash],
+  );
+  return rows[0];
+}
