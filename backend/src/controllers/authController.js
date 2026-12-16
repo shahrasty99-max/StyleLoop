@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs';
 import * as User from '../models/userModel.js';
 import AppError from '../utils/AppError.js';
-import { generateToken, verifyToken } from '../utils/token.js';
+import { generateToken } from '../utils/token.js';
 import { validateRegister, validateLogin, validateProfile } from '../utils/validator.js';
 
 const register = async (req, res) => {
@@ -52,22 +52,4 @@ const updateMe = async (req, res) => {
   res.json({ success: true, message: 'Profile updated', user });
 };
 
-const protect = async (req, res, next) => {
-  const header = req.headers.authorization || '';
-  if (!header.startsWith('Bearer ')) throw new AppError('Please log in to access this route', 401);
-
-  const decoded = verifyToken(header.split(' ')[1]);
-  const user = await User.findById(decoded.id);
-  if (!user) throw new AppError('The user for this token no longer exists', 401);
-  if (!user.is_active) throw new AppError('This account has been deactivated', 403);
-
-  req.user = user;
-  next();
-};
-
-const restrictTo = (...roles) => (req, res, next) => {
-  if (!roles.includes(req.user.role)) throw new AppError('You do not have permission to do this', 403);
-  next();
-};
-
-export { register, login, getMe, updateMe, protect, restrictTo };
+export { register, login, getMe, updateMe };
