@@ -2,7 +2,11 @@ import express from 'express';
 import {
   getCategories, getAllClothes, getClothById, createCloth, updateCloth, deleteCloth,
 } from '../controllers/clothesController.js';
-import { protect, restrictTo } from '../controllers/authController.js';
+import { register, login, getMe, updateMe }
+from '../controllers/authController.js';
+import { protect } from '../middleware/authMiddleware.js';
+
+
 
 const router = express.Router();
 
