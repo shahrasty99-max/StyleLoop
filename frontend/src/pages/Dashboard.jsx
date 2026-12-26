@@ -17,7 +17,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     api("/clothes?limit=100")
-      .then((result) => setClothes(result))
+      .then((result) => setClothes(Array.isArray(result) ? result : []))
       .catch((err) => setError(err.message));
   }, []);
 
